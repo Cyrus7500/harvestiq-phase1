@@ -643,7 +643,7 @@ All client-requested changes must be documented with their expected impact, effo
 | D01 | 18 Dec 2026 | Moisture basis & `High` | All rates are put on one **12% moisture basis** for comparison (superseding the earlier 8% draft). Rows marked `High` moisture use **12%** and are flagged (`moisture_assumed_high = True`). | Hetal Patel |
 | D02 | 18 Dec 2026 | Broker purchases | Use the same market-comparison methodology as farmer purchases. The **1% broker commission** is not part of the price and is excluded from the rate. | Hetal Patel |
 | D03 | 18 Dec 2026 | `1%` deduction | Treat `"1%"` in `DEDUCTION_KG` as **1% of weight** (`Gross Purchase Weight × 1 / 100`). | Hetal Patel |
-| D04 | 18 Dec 2026 | Benchmark APMC mapping | Use **Gondal APMC** for purchases at the **Gondal yard**, and **Rajkot APMC** for **gate purchases**. | Hetal Patel |
+| D04 | 18 Dec 2026 | Benchmark APMC mapping | Use **Gondal APMC** for purchases at the **Gondal yard**, and **Rajkot APMC** for **gate purchases**. | Hetal Patel | D05 | 20 Dec 2026 | Quantity Unit Standard & Anonymization | Standard clean unit: `quintal` (`1 man = 20 kg = 0.2 quintal`, `1 kg = 0.01 quintal`, `1 quintal = 100 kg`). Other source units (`Man`, `Kg`, `Qtl`) map to `quintal`; farmer IDs use `F001+` codes with no PII in logs/repo. | Kunal Tiwari |
 ---
 
 **End of Document**
