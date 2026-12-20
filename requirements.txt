@@ -3,3 +3,5 @@ polars
 pandas
 pandera
 streamlit
+pyarrow
+pytest

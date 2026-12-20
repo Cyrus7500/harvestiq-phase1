@@ -1,1 +1,38 @@
-.venv/ 
+# Python environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# Client data - never commit
+data/raw/*
+!data/raw/.gitkeep
+
+data/staging/*
+!data/staging/.gitkeep
+
+data/analytical/*
+!data/analytical/.gitkeep
+
+data/database/*
+!data/database/.gitkeep
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Database and data files
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# IDE
+.vscode/
+.idea/
