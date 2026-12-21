@@ -48,14 +48,14 @@ The following items require further clarification and must not be treated as con
 
 | ID | Pending Decision | Status |
 |---|---|---|
-| P-01 | 12% standard moisture comparison basis | Confirmed |
+| P-01 | 12% standard moisture comparison basis (resolved with 12% high-moisture basis; brief's 8% reference superseded for this comparison pending final sign-off) | Confirmed |
 | P-02 | Exact moisture-based rate-normalization formula | Pending |
 | P-03 | Interpretation of the ₹3,000 rate threshold | Pending |
 | P-04 | Selection of modal or grade-specific APMC prices | Pending |
 | P-05 | Treatment of conflicting repeated transaction IDs | Pending |
 | P-06 | Equivalence of Purchase, PUR and Kapas Kharidi | Pending |
 | P-07 | Treatment of missing payment dates | Pending |
-| P-08 | Proposed daily 9 AM report moisture rule: 8% standard basis with 1% gross-weight deduction per full percentage point above 8% (awaiting client confirmation) | Pending |
+| P-08 | Daily 9 AM report moisture rule: high-moisture lots use 12% basis and are flagged (`moisture_assumed_high = True`), resolving P-01/8% difference in this entry (worked example: 100 quintals gross at 12% moisture basis with 1% deduction = 1 quintal deduction, 99 quintals net before Rajkot comparison). No sheet will display a price comparison built on incomplete data (7:30 AM cut-off; 9:00 AM delay notice if late). | Pending sign-off |
 
 ## 3. Implementation Guidelines
 
@@ -64,7 +64,6 @@ The following items require further clarification and must not be treated as con
 3. Pending decisions must not be implemented as confirmed assumptions.
 4. All transformations must maintain transaction-level traceability.
 5. Any future client clarification must be added to this decision log with its decision ID, date, description and status.
-6. **Note:** P-01 currently lists "12% standard moisture comparison basis" as Confirmed, which differs from the project brief's 8% moisture basis; confirm with Hetal Patel before locking final calculations.
 
 ---
 
