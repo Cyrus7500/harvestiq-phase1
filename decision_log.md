@@ -48,14 +48,13 @@ The following items require further clarification and must not be treated as con
 
 | ID | Pending Decision | Status |
 |---|---|---|
-| P-01 | 12% standard moisture comparison basis (resolved with 12% high-moisture basis; brief's 8% reference superseded for this comparison pending final sign-off) | Confirmed |
 | P-02 | Exact moisture-based rate-normalization formula | Pending |
 | P-03 | Interpretation of the ₹3,000 rate threshold | Pending |
 | P-04 | Selection of modal or grade-specific APMC prices | Pending |
 | P-05 | Treatment of conflicting repeated transaction IDs | Pending |
 | P-06 | Equivalence of Purchase, PUR and Kapas Kharidi | Pending |
 | P-07 | Treatment of missing payment dates | Pending |
-| P-08 | Daily 9 AM report moisture rule: high-moisture lots use 12% basis and are flagged (`moisture_assumed_high = True`), resolving P-01/8% difference in this entry (worked example: 100 quintals gross at 12% moisture basis with 1% deduction = 1 quintal deduction, 99 quintals net before Rajkot comparison). No sheet will display a price comparison built on incomplete data (7:30 AM cut-off; 9:00 AM delay notice if late). | Pending sign-off |
+| P-08 (closes P-01) | 12% moisture basis: lots above 12% are flagged as high-moisture with deduction calculated on excess above 12% (12% lot = 0% deduction; worked example: 14% lot on 100 quintals gross = 2% excess -> 2 quintals deduction, 98 quintals net); 7:30 AM cut-off, 9:00 AM notice if late, and no sheet will show a price comparison built on incomplete data | Pending |
 
 ## 3. Implementation Guidelines
 
