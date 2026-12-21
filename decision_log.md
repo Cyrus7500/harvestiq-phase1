@@ -2,8 +2,8 @@
 
 **Project:** HarvestIQ – Cotton Procurement Analytics  
 **Release:** 1.0  
-**Last Updated:** 17 December 2026  
-**Decision Source:** Client clarification received from Hetal Patel on 17 December 2026.
+**Last Updated:** 21 December 2026  
+**Decision Source:** Client clarification received from Hetal Patel on 17 December 2026 and change request discussion on 21 December 2026.
 
 ## 1. Confirmed Business Decisions
 
@@ -55,6 +55,7 @@ The following items require further clarification and must not be treated as con
 | P-05 | Treatment of conflicting repeated transaction IDs | Pending |
 | P-06 | Equivalence of Purchase, PUR and Kapas Kharidi | Pending |
 | P-07 | Treatment of missing payment dates | Pending |
+| P-08 | Proposed daily 9 AM report moisture rule: 8% standard basis with 1% gross-weight deduction per full percentage point above 8% (awaiting client confirmation) | Pending |
 
 ## 3. Implementation Guidelines
 
@@ -63,6 +64,7 @@ The following items require further clarification and must not be treated as con
 3. Pending decisions must not be implemented as confirmed assumptions.
 4. All transformations must maintain transaction-level traceability.
 5. Any future client clarification must be added to this decision log with its decision ID, date, description and status.
+6. **Note:** P-01 currently lists "12% standard moisture comparison basis" as Confirmed, which differs from the project brief's 8% moisture basis; confirm with Hetal Patel before locking final calculations.
 
 ---
 
