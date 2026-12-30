@@ -1,44 +1,56 @@
 # HarvestIQ – Public Market Data Source Note
 
-## 1. Source
+## 1. Source and extraction method
 
-- **Primary source:** Agmarknet 2.0 portal – Daily Price and Arrival Report.
+- **Confirmed source:** Agmarknet 2.0 – Daily Price and Arrival Report.
 - **Source URL:** https://agmarknet.gov.in/daily-price-and-arrival-report
-- **Alternative sources:** data.gov.in and CEDA are not used for these two files, according to the source confirmation received from Ashirbad.
-- **Commodity:** Cotton / Kapas.
+- **Commodity:** Cotton (Kapas).
 - **State:** Gujarat.
-- **Data fields:** daily arrivals and minimum, maximum and modal prices (INR per quintal).
+- **Project period:** 1 December 2025 to 30 November 2026 (inclusive).
+- **Fields required:** Daily minimum, maximum and modal prices, and daily arrivals.
+- **Public data handling:** The source CSVs were read for inspection and date-coverage checks. No public market values were edited by hand.
 
-## 2. Download dates and source files
+## 2. Source files, download dates and checksums
 
-| Market | Local file | Download date recorded | Notes |
-|---|---|---|---|
-| Gondal APMC | `Gondal_APMC_Cotton_Data.csv` | 30 December 2026 (per Ashirbad) | Ashirbad described the fresh Gondal file as `gondal_apmc_historical_data.csv`; the local uploaded filename differs. Confirm that these refer to the same file before treating the date-to-file link as final. |
-| Rajkot APMC | `rajkot_apmc_historical_data.csv` | Not yet confirmed | Ashirbad did not separately confirm the Rajkot download date. Do not infer it from the embedded export filename. |
+| Market / purpose | File name | Size | Download date | Project-period rows |
+|---|---|---:|---|---:|
+| Gondal APMC – fresh Agmarknet 2.0 export used for this note | `gondal_apmc_historical_data.csv` | 22,528 bytes | 30 December 2026 (confirmed by Ashirbad) | 157 |
+| Rajkot APMC – Agmarknet export | `rajkot_apmc_historical_data.csv` | 52,297 bytes | Unconfirmed; not recorded in Ashirbad's notes | 285 |
 
-Both CSVs contain a `Source File` value referencing `Date_wise_Prices_for_Specified_Commodity_17-12-2026_02-43-58_PM.csv`. This is retained as source metadata and is **not** treated as proof of the download date.
+### Gondal file lineage
 
-## 3. Markets, varieties and project period
+The earlier file `Gondal_APMC_Cotton_Data.csv` (22,187 bytes) is **not the same file** as the fresh Agmarknet export above. It is retained separately as an earlier copy and is not used for the final Gondal coverage calculation.
 
-- **Project period checked:** 1 December 2025 to 30 November 2026 (inclusive).
-- **Gondal APMC:** variety `H.B (Unginned)`; Ashirbad confirmed this is the intended H.B (Unginned) / FAQ variety for Gondal.
-- **Rajkot APMC:** variety `Narma BT Cotton`; Ashirbad confirmed this is the intended variety for Rajkot.
+The earlier file contains 164 rows in total, of which 157 fall within the project period and 7 fall outside it. The fresh file contains 157 rows, all within the project period. Across the 157 overlapping dates, minimum, maximum and modal prices match between the two files, while arrival quantities differ on 27 dates. Therefore, the fresh Agmarknet export is used as the current Gondal source for this note; the two files must not be treated as interchangeable.
+
+### CSV header handling
+
+The fresh Gondal export has a one-line report title before the actual column header:
+
+`Daily Price Arrival Report-01-12-2025 to 30-11-2026 for Gujarat`
+
+Load the fresh Gondal CSV with `skiprows=1` so pandas reads the correct header row. The file has 157 data rows and 14 columns after skipping the title line.
+
+## 3. Markets, varieties and benchmark mapping
+
+- **Gondal APMC:** Cotton; variety `H.B (Unginned)`; grade `FAQ`.
+- **Rajkot APMC:** Cotton; variety `Narma BT Cotton`.
 - **Client benchmark mapping:** Gondal Yard purchases map to Gondal APMC; Gate Purchases map to Rajkot APMC, as specified in the project design.
 
-## 4. Coverage and missing dates
+The market and variety selections above were confirmed by Ashirbad. The two markets use different varieties; comparisons must respect the approved market/variety mapping and should not silently mix varieties.
 
-Coverage was assessed by comparing every calendar date in the inclusive project period against the dates present in each market CSV. Every absent date is listed in `missing_market_days.csv` with its weekday and an unconfirmed gap classification.
+## 4. Date coverage and missing dates
 
-| Market | Total rows in file | Rows in project period | Dates present in period | All absent calendar dates | Sunday absences | Non-Sunday absences |
+Coverage was calculated by comparing every calendar date from 1 December 2025 through 30 November 2026 against dates present in each market file. The date-by-date list is in `reports/missing_market_days.csv`.
+
+| Market | Total file rows | Rows in project period | Dates present | Absent calendar dates | Absent Sundays | Absent non-Sundays |
 |---|---:|---:|---:|---:|---:|---:|
-| Gondal APMC | 164 | 157 | 157 | 208 | 52 | 156 |
+| Gondal APMC (fresh file) | 157 | 157 | 157 | 208 | 52 | 156 |
 | Rajkot APMC | 300 | 285 | 285 | 80 | 52 | 28 |
 
-**Interpretation:** Ashirbad confirmed that no official APMC working-day or holiday calendar is available to the team. Therefore, absent Sundays are labelled as likely market-closure dates but remain unconfirmed; absent Monday–Saturday dates are potential non-reporting days or holidays and also remain unconfirmed. These must not be described as confirmed market holidays or confirmed trading days until the client/market verifies them.
+### Monthly absent-date counts
 
-### Monthly missing-date counts
-
-Counts below show `all absent dates (Sunday absences / non-Sunday absences)`. The full date-by-date list is in `missing_market_days.csv`.
+Counts show `all absent calendar dates (Sundays / non-Sundays)`. These are gaps in the downloaded files, not confirmed market holidays.
 
 | Month | Gondal APMC | Rajkot APMC |
 |---|---:|---:|
@@ -55,34 +67,53 @@ Counts below show `all absent dates (Sunday absences / non-Sunday absences)`. Th
 | 2026-10 | 17 (4 / 13) | 5 (4 / 1) |
 | 2026-11 | 27 (5 / 22) | 11 (5 / 6) |
 
-## 5. Basic data checks
+### Interpretation of absent dates
 
-Within the project period, the supplied files were checked for duplicate market dates, missing price/arrival fields, non-positive prices, and price ordering (`minimum <= modal <= maximum`). Results:
+Ashirbad confirmed that no official APMC working-day or holiday calendar is available to the team. Accordingly:
 
-| Market | Duplicate date rows | Rows with price-rule violation | Missing price cells | Missing arrival values |
-|---|---:|---:|---:|---:|
-| Gondal APMC | 0 | 0 | 0 | 0 |
-| Rajkot APMC | 0 | 0 | 0 | 0 |
+- Absent Sundays are marked as Sundays / potential regular market closures, but are **not confirmed** closures.
+- Absent Monday–Saturday dates are marked as potential non-reporting days or market holidays, but are **not confirmed** market-working days.
+- All 288 absent calendar dates remain unconfirmed pending client or market-calendar verification.
+- Do not fill missing observations with zero, previous-day prices, or values from another market.
 
-No public market data was edited by hand. The original CSVs are retained locally as downloaded; the date coverage and quality checks were performed by reading the files and producing a separate missing-date report. Rows outside the project period were excluded from the 12-month coverage calculation only; the source files themselves were not changed.
+## 5. Basic file-quality checks
 
-## 6. Original file SHA-256 checksums
+Checks were performed on the rows within the project period.
 
-| Local file | SHA-256 |
+| Check | Gondal fresh file | Rajkot file |
+|---|---:|---:|
+| Rows in period | 157 | 285 |
+| Duplicate date rows | 0 | 0 |
+| Missing / unparseable minimum price | 0 | 0 |
+| Missing / unparseable maximum price | 0 | 0 |
+| Missing / unparseable modal price | 0 | 0 |
+| Missing / unparseable arrivals | 0 | 0 |
+| Non-positive price values | 0 | 0 |
+| Price-order violations (`minimum <= modal <= maximum`) | 0 | 0 |
+
+The Gondal export explicitly reports `Rs./Quintal` for prices and `Metric Tonnes` for arrivals. The Rajkot CSV provided to the team has no separate price-unit or arrivals-unit columns; verify those units from its source export/metadata before using it in any comparison.
+
+## 6. SHA-256 checksums of original files
+
+Hashes below were calculated from the exact local file bytes. The fresh Gondal hash applies to the 22,528-byte Agmarknet export with the report-title line intact; do not remove that line or resave the source file.
+
+| File | SHA-256 |
 |---|---|
-| `Gondal_APMC_Cotton_Data.csv` | `8951b946c349bf30a5834c66e6987f8ffb2c39c62c4e17ee946f19ab06d1b3b8` |
-| `rajkot_apmc_historical_data.csv` | `0e6b9190da64d783e59dae6ea0757bffd7413750ee96cf95c50fc1f78cb4aecf` |
+| `gondal_apmc_historical_data.csv` (fresh, used) | `214C8AF3AA1C29D7F3EBD3D44615A6EF544D26E7F0F5C345F57F904AEFA87C5D` |
+| `rajkot_apmc_historical_data.csv` (download date unconfirmed) | `0E6B9190DA64D783E59DAE6EA0757BFFD7413750EE96CF95C50FC1F78CB4AECF` |
+| `Gondal_APMC_Cotton_Data.csv` (earlier copy, retained separately) | `8951B946C349BF30A5834C66E6987F8FFB2C39C62C4E17EE946F19AB06D1B3B8` |
 
-## 7. Limitations and items to confirm
+## 7. Limitations and pending confirmations
 
-1. The official APMC working-day/holiday calendar was not available. Missing dates are unconfirmed gaps, not proven market holidays.
-2. Ashirbad confirmed the Gondal download date as 30 December 2026 for a file called `gondal_apmc_historical_data.csv`; confirm that it is the same file as the local `Gondal_APMC_Cotton_Data.csv` before final sign-off.
-3. The Rajkot file download date remains to be confirmed.
-4. The project-period coverage ends on 30 November 2026. The Gondal file has 7 rows and the Rajkot file has 15 rows outside that period; these were not included in the gap calculation and were not deleted from the source files.
-5. This note records the supplied source details and file observations; the missing-day classifications require client confirmation.
+1. The official APMC working-day/holiday calendar was not available. All absent dates remain unconfirmed gaps; they are not proven market holidays or scheduled trading days.
+2. Rajkot's exact download date is unconfirmed and must remain labelled as such unless Ashirbad supplies it.
+3. The Rajkot source CSV has no explicit unit columns. Confirm price and arrivals units from its Agmarknet export metadata before price/arrival comparisons.
+4. Gondal and Rajkot use different varieties (`H.B (Unginned)` / FAQ and `Narma BT Cotton`). Do not combine or compare variety records without following the approved benchmark mapping and client rules.
+5. Rows outside the project period are excluded from the 12-month date-coverage calculation only; the original source files are not changed.
+6. Missing dates require client/market calendar confirmation before being classified as holidays or confirmed market-working days.
 
-## 8. Related files
+## 8. Repository handling
 
-- `data/raw/public_market/Gondal_APMC_Cotton_Data.csv` (local only; ignored by Git).
-- `data/raw/public_market/rajkot_apmc_historical_data.csv` (local only; ignored by Git).
-- `reports/missing_market_days.csv` (date-by-date gap list; review for accidental sensitive data before committing).
+- Keep original market CSVs in `data/raw/public_market/` locally and excluded through `.gitignore`.
+- Commit only this source note and the non-sensitive missing-date report.
+- `reports/missing_market_days.csv` contains market names, dates, weekdays, gap classifications, and source filenames; it does not include farmer or client transaction records.
