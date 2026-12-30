@@ -27,6 +27,7 @@ data/database/*
 # Generated reports
 reports/*
 !reports/.gitkeep
+!reports/missing_market_days.csv
 
 # Database and data files
 *.duckdb
